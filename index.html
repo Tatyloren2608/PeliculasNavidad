@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Películas de Navidad - Christmas Edition</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --christmas-red: #c41e3a;
+            --christmas-green: #165b33;
+            --christmas-gold: #ffd700;
+            --christmas-white: #f8f9fa;
+            --christmas-dark: #0f2027;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--christmas-dark) 0%, #203a43 50%, #2c5364 100%);
+            color: #f0f0f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(15, 32, 39, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(196, 30, 58, 0.3);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--christmas-red) !important;
+            text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--christmas-red);
+            border-radius: 25px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--christmas-gold);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            color: white;
+        }
+
+        .filter-section {
+            background: rgba(15, 32, 39, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--christmas-red);
+        }
+
+        .btn-filter {
+            background: var(--christmas-green);
+            color: white;
+            border: none;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-filter:hover {
+            background: var(--christmas-red);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.4);
+        }
+
+        .btn-filter.active {
+            background: var(--christmas-red);
+            box-shadow: 0 0 20px rgba(196, 30, 58, 0.6);
+        }
+
+        .movie-card {
+            background: rgba(15, 32, 39, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--christmas-gold);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .movie-card:hover .movie-poster {
+            transform: scale(1.05);
+        }
+
+        .movie-info {
+            padding: 20px;
+        }
+
+        .movie-title {
+            color: var(--christmas-red);
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .movie-year {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .movie-rating {
+            color: var(--christmas-gold);
+            font-size: 1.1rem;
+        }
+
+        .genre-badge {
+            background: var(--christmas-green);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .detail-view {
+            background: rgba(15, 32, 39, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .detail-poster {
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            width: 100%;
+        }
+
+        .back-btn {
+            background: var(--christmas-red);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--christmas-green);
+            transform: scale(1.05);
+        }
+
+        .comment-section {
+            background: rgba(22, 91, 51, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .comment-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--christmas-green);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .comment-author {
+            color: var(--christmas-red);
+            font-weight: bold;
+        }
+
+        .add-comment-btn {
+            background: var(--christmas-red);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .add-comment-btn:hover {
+            background: var(--christmas-green);
+            transform: scale(1.05);
+        }
+
+        .snowflake-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.5rem;
+            color: var(--christmas-red);
+        }
+
+        @media (max-width: 576px) {
+            .movie-poster {
+                height: 300px;
+            }
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand snowflake-animation" href="#">
+                <i class="fas fa-snowflake"></i> Películas de Navidad 🎄
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" id="homeLink">Inicio</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Vista Principal -->
+        <div id="mainView">
+            <!-- Barra de Búsqueda -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <input type="text" id="searchInput" class="form-control search-bar" placeholder="🔍 Buscar películas navideñas...">
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filter-section">
+                <h5 class="mb-3"><i class="fas fa-filter"></i> Filtros</h5>
+                <div class="row">
+                    <div class="col-md-6 col-12 mb-3">
+                        <label class="form-label">Género:</label>
+                        <div>
+                            <button class="btn btn-filter btn-sm" data-genre="todos">Todos</button>
+                            <button class="btn btn-filter btn-sm" data-genre="Comedia">Comedia</button>
+                            <button class="btn btn-filter btn-sm" data-genre="Romance">Romance</button>
+                            <button class="btn btn-filter btn-sm" data-genre="Familiar">Familiar</button>
+                            <button class="btn btn-filter btn-sm" data-genre="Animación">Animación</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12 mb-3">
+                        <label class="form-label">Año:</label>
+                        <div>
+                            <button class="btn btn-filter btn-sm" data-year="todos">Todos</button>
+                            <button class="btn btn-filter btn-sm" data-year="2020s">2020-2024</button>
+                            <button class="btn btn-filter btn-sm" data-year="2010s">2010-2019</button>
+                            <button class="btn btn-filter btn-sm" data-year="classics">Clásicos</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Listado de Películas -->
+            <div class="row" id="movieGrid">
+                <!-- Las películas se cargarán aquí -->
+            </div>
+        </div>
+
+        <!-- Vista de Detalle -->
+        <div id="detailView" style="display: none;">
+            <!-- El detalle se cargará aquí -->
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Base de datos de películas navideñas
+        const movies = [
+            {
+                id: 1,
+                title: "Mi Pobre Angelito",
+                year: 1990,
+                genre: ["Comedia", "Familiar"],
+                rating: 4.8,
+                poster: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=400",
+                synopsis: "Kevin McCallister, un niño de 8 años, es accidentalmente dejado en casa cuando su familia se va de vacaciones a París. Mientras disfruta de su libertad recién descubierta, dos ladrones torpes intentan robar su casa. Kevin debe defender su hogar usando ingeniosas trampas en esta clásica comedia navideña que se ha convertido en tradición familiar.",
+                actors: ["Macaulay Culkin", "Joe Pesci", "Daniel Stern", "Catherine O'Hara"],
+                director: "Chris Columbus",
+                duration: "103 min"
+            },
+            {
+                id: 3,
+                title: "Realmente Amor",
+                year: 2003,
+                genre: ["Romance", "Comedia"],
+                rating: 4.6,
+                poster: "https://images.unsplash.com/photo-1482686115713-0fbcaced6e28?w=400",
+                synopsis: "Esta película coral entrelaza múltiples historias de amor ambientadas en Londres durante las semanas previas a la Navidad. Desde el Primer Ministro enamorándose de su asistente, hasta un escritor que encuentra el amor en Francia, cada historia explora diferentes facetas del amor en esta época mágica del año.",
+                actors: ["Hugh Grant", "Colin Firth", "Emma Thompson", "Keira Knightley"],
+                director: "Richard Curtis",
+                duration: "135 min"
+            },
+            {
+                id: 4,
+                title: "El Expreso Polar",
+                year: 2004,
+                genre: ["Animación", "Familiar"],
+                rating: 4.7,
+                poster: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=400",
+                synopsis: "En la víspera de Navidad, un niño escéptico aborda un misterioso tren llamado El Expreso Polar que se dirige al Polo Norte. Durante este viaje mágico, hace nuevos amigos y aprende sobre la valentía, la amistad y el espíritu de la Navidad. Una aventura que restaura su fe en la magia navideña.",
+                actors: ["Tom Hanks", "Chris Coppola", "Michael Jeter"],
+                director: "Robert Zemeckis",
+                duration: "100 min"
+            },
+            {
+                id: 5,
+                title: "Elf: El Duende",
+                year: 2003,
+                genre: ["Comedia", "Familiar"],
+                rating: 4.8,
+                poster: "https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?w=400",
+                synopsis: "Buddy, un humano criado como elfo en el Polo Norte, viaja a Nueva York para encontrar a su padre biológico. Su inocencia e ingenuidad chocan con el cinismo de la ciudad, pero su espíritu navideño inquebrantable comienza a cambiar a todos a su alrededor, especialmente a su padre que ha perdido la magia de la Navidad.",
+                actors: ["Will Ferrell", "James Caan", "Zooey Deschanel", "Bob Newhart"],
+                director: "Jon Favreau",
+                duration: "97 min"
+            },
+            {
+                id: 6,
+                title: "Klaus",
+                year: 2019,
+                genre: ["Animación", "Familiar"],
+                rating: 4.9,
+                poster: "https://images.unsplash.com/photo-1543589260-de2f6f7b4879?w=400",
+                synopsis: "Un cartero egoísta es enviado a una remota isla en el norte donde conoce a Klaus, un misterioso carpintero que vive solo en una cabaña llena de juguetes hechos a mano. Su improbable amistad da origen a la leyenda de Santa Claus en esta hermosa historia sobre generosidad y amistad.",
+                actors: ["Jason Schwartzman", "J.K. Simmons", "Rashida Jones"],
+                director: "Sergio Pablos",
+                duration: "96 min"
+            },
+            {
+                id: 7,
+                title: "Milagro en la Calle 34",
+                year: 1994,
+                genre: ["Familiar", "Romance"],
+                rating: 4.4,
+                poster: "https://images.unsplash.com/photo-1512389098783-66b81f86e199?w=400",
+                synopsis: "Cuando un encantador anciano que trabaja como Santa Claus en los almacenes Cole's afirma ser el verdadero Santa, es internado para una evaluación psiquiátrica. Un abogado debe defender su cordura en una corte de justicia, mientras una niña escéptica comienza a creer en la magia de la Navidad nuevamente.",
+                actors: ["Richard Attenborough", "Elizabeth Perkins", "Dylan McDermott"],
+                director: "Les Mayfield",
+                duration: "114 min"
+            },
+            {
+                id: 8,
+                title: "The Holiday",
+                year: 2006,
+                genre: ["Romance", "Comedia"],
+                rating: 4.5,
+                poster: "https://images.unsplash.com/photo-1514984879728-be0aff75a6e8?w=400",
+                synopsis: "Dos mujeres con problemas amorosos deciden intercambiar casas durante las vacaciones navideñas: una vive en Los Ángeles y la otra en un pintoresco pueblo inglés. En sus nuevos entornos, ambas encuentran el amor de maneras inesperadas, demostrando que a veces necesitas alejarte de casa para encontrar lo que realmente buscas.",
+                actors: ["Kate Winslet", "Cameron Diaz", "Jude Law", "Jack Black"],
+                director: "Nancy Meyers",
+                duration: "136 min"
+            }
+        ];
+
+        let filteredMovies = [...movies];
+        let currentFilters = { genre: 'todos', year: 'todos' };
+
+        // Renderizar películas
+        function renderMovies(moviesToRender) {
+            const grid = document.getElementById('movieGrid');
+            grid.innerHTML = '';
+
+            if (moviesToRender.length === 0) {
+                grid.innerHTML = '<div class="col-12 loading">🎄 No se encontraron películas</div>';
+                return;
+            }
+
+            moviesToRender.forEach(movie => {
+                const col = document.createElement('div');
+                col.className = 'col-lg-3 col-md-4 col-sm-6 col-12 mb-4';
+                
+                col.innerHTML = `
+                    <div class="movie-card" onclick="showDetail(${movie.id})">
+                        <img src="${movie.poster}" alt="${movie.title}" class="movie-poster">
+                        <div class="movie-info">
+                            <h5 class="movie-title">${movie.title}</h5>
+                            <p class="movie-year">${movie.year}</p>
+                            <div class="movie-rating">
+                                ${'⭐'.repeat(Math.floor(movie.rating))}
+                            </div>
+                            <div class="mt-2">
+                                ${movie.genre.map(g => `<span class="genre-badge">${g}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(col);
+            });
+        }
+
+        // Filtrar películas
+        function filterMovies() {
+            filteredMovies = movies.filter(movie => {
+                let matchGenre = currentFilters.genre === 'todos' || 
+                                movie.genre.includes(currentFilters.genre);
+                
+                let matchYear = currentFilters.year === 'todos';
+                if (currentFilters.year === '2020s') {
+                    matchYear = movie.year >= 2020 && movie.year <= 2024;
+                } else if (currentFilters.year === '2010s') {
+                    matchYear = movie.year >= 2010 && movie.year <= 2019;
+                } else if (currentFilters.year === 'classics') {
+                    matchYear = movie.year < 2010;
+                }
+                
+                return matchGenre && matchYear;
+            });
+            
+            renderMovies(filteredMovies);
+        }
+
+        // Búsqueda
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const searchResults = filteredMovies.filter(movie => 
+                movie.title.toLowerCase().includes(searchTerm) ||
+                movie.actors.some(actor => actor.toLowerCase().includes(searchTerm))
+            );
+            renderMovies(searchResults);
+        });
+
+        // Event listeners para filtros
+        document.querySelectorAll('[data-genre]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('[data-genre]').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilters.genre = e.target.dataset.genre;
+                filterMovies();
+            });
+        });
+
+        document.querySelectorAll('[data-year]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('[data-year]').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilters.year = e.target.dataset.year;
+                filterMovies();
+            });
+        });
+
+        // Mostrar detalle de película
+        function showDetail(movieId) {
+            const movie = movies.find(m => m.id === movieId);
+            const detailView = document.getElementById('detailView');
+            const mainView = document.getElementById('mainView');
+            
+            detailView.innerHTML = `
+                <button class="back-btn mb-4" onclick="showMain()">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+                
+                <div class="detail-view">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-5 col-12 mb-4">
+                            <img src="${movie.poster}" alt="${movie.title}" class="detail-poster">
+                        </div>
+                        <div class="col-lg-8 col-md-7 col-12">
+                            <h1 class="movie-title">${movie.title}</h1>
+                            <p class="movie-year"><i class="fas fa-calendar"></i> ${movie.year}</p>
+                            <div class="movie-rating mb-3">
+                                ${'⭐'.repeat(Math.floor(movie.rating))} ${movie.rating}/5
+                            </div>
+                            <div class="mb-3">
+                                ${movie.genre.map(g => `<span class="genre-badge">${g}</span>`).join('')}
+                            </div>
+                            
+                            <h4 class="mt-4" style="color: var(--christmas-red);">📖 Sinopsis</h4>
+                            <p>${movie.synopsis}</p>
+                            
+                            <h4 class="mt-4" style="color: var(--christmas-red);">🎬 Detalles</h4>
+                            <p><strong>Director:</strong> ${movie.director}</p>
+                            <p><strong>Duración:</strong> ${movie.duration}</p>
+                            
+                            <h4 class="mt-4" style="color: var(--christmas-red);">🎭 Actores</h4>
+                            <p>${movie.actors.join(', ')}</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Sistema de Comentarios -->
+                    <div class="comment-section">
+                        <h4 style="color: var(--christmas-red);">💬 Comentarios</h4>
+                        
+                        <div class="mb-4">
+                            <textarea class="form-control search-bar mb-2" id="commentText" rows="3" placeholder="Escribe tu comentario..."></textarea>
+                            <input type="text" class="form-control search-bar mb-2" id="commentAuthor" placeholder="Tu nombre">
+                            <button class="add-comment-btn" onclick="addComment(${movie.id})">
+                                <i class="fas fa-paper-plane"></i> Publicar Comentario
+                            </button>
+                        </div>
+                        
+                        <div id="commentsList-${movie.id}">
+                            <div class="comment-box">
+                                <p class="comment-author">🎅 Fan de la Navidad</p>
+                                <p>¡Una película perfecta para ver en familia! Me encanta la magia navideña 🎄</p>
+                                <small style="color: #888;">Hace 2 días</small>
+                            </div>
+                            <div class="comment-box">
+                                <p class="comment-author">⛄ Amante del Cine</p>
+                                <p>Una de mis favoritas de cada temporada. Nunca me canso de verla.</p>
+                                <small style="color: #888;">Hace 5 días</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            mainView.style.display = 'none';
+            detailView.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // Volver a la vista principal
+        function showMain() {
+            document.getElementById('mainView').style.display = 'block';
+            document.getElementById('detailView').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        // Agregar comentario
+        function addComment(movieId) {
+            const commentText = document.getElementById('commentText').value;
+            const commentAuthor = document.getElementById('commentAuthor').value;
+            
+            if (!commentText || !commentAuthor) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            const commentsList = document.getElementById(`commentsList-${movieId}`);
+            const newComment = document.createElement('div');
+            newComment.className = 'comment-box';
+            newComment.innerHTML = `
+                <p class="comment-author">🎄 ${commentAuthor}</p>
+                <p>${commentText}</p>
+                <small style="color: #888;">Justo ahora</small>
+            `;
+            
+            commentsList.insertBefore(newComment, commentsList.firstChild);
+            
+            document.getElementById('commentText').value = '';
+            document.getElementById('commentAuthor').value = '';
+            
+            alert('¡Comentario publicado! 🎅');
+        }
+
+        // Link de inicio
+        document.getElementById('homeLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            showMain();
+        });
+
+        // Inicializar
+        renderMovies(movies);
+        document.querySelector('[data-genre="todos"]').classList.add('active');
+        document.querySelector('[data-year="todos"]').classList.add('active');
+    </script>
+</body>
+</html>
